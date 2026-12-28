@@ -13,7 +13,7 @@ Only display modes exposed by the Windows display driver at the current colour d
 
 ## Download
 
-Open the [Actions](https://github.com/KiohNZ/AutoRefreshRate/actions) page, choose the latest successful **Build Auto Refresh Rate v3** run and download its Windows x64 artifact. Extract the executable and run it. No external runtime is needed.
+Download [AutoRefreshRate-v3.exe](https://github.com/KiohNZ/AutoRefreshRate/raw/main/AutoRefreshRate-v3.exe) directly, or open the [Actions](https://github.com/KiohNZ/AutoRefreshRate/actions) page, choose the latest successful **Build Auto Refresh Rate v3** run and download its Windows x64 artifact. Extract the executable and run it. No external runtime is needed.
 
 ## Build from source
 
