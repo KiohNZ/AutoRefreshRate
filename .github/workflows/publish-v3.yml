@@ -1,0 +1,37 @@
+name: Publish Auto Refresh Rate v3.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v3.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: de4e275251dfdd1d6eef45eff4941fa921ef3d13
+          persist-credentials: false
+      - name: Verify the previously built executable
+        run: echo '37e1ef3504e8e900c77b0924c930e5e4cf1469f19fada78d30fe880daf0cee94  AutoRefreshRate-v3.exe' | sha256sum -c -
+      - name: Publish v3.0 as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## What's new
+          - Select a monitor and any Windows-enumerated resolution at its current colour depth and orientation.
+          - Choose independent startup and delayed display modes, with compatible refresh rates.
+          - Configurable delay (default: five minutes).
+          - Test either display mode with automatic 15-second recovery unless confirmed.
+          - Standalone native Windows x64 executable, written in C++ with no external runtime required.
+
+          No custom resolutions, EDID modifications or driver overrides. NVIDIA's separate TV/PC timing categories are not exposed by the Windows display-mode API.
+
+          Download **AutoRefreshRate-v3.exe** and run it. Save your configuration to update the previous v2 startup registration.
+
+          The Windows build passed; physical monitor switching should be tested on your own display.
+          NOTES
+          gh release create v3.0 AutoRefreshRate-v3.exe --repo "$GITHUB_REPOSITORY" --target de4e275251dfdd1d6eef45eff4941fa921ef3d13 --title "Auto Refresh Rate v3.0" --notes-file release-notes.md --latest
